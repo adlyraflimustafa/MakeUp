@@ -1,0 +1,193 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+
+/* ---------- Font lokal (tanpa CDN, aman saat presentasi offline) ---------- */
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/poppins-latin-400-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('/fonts/poppins-latin-500-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Poppins';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/poppins-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Playfair Display';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('/fonts/playfair-display-latin-600-normal.woff2') format('woff2');
+}
+@font-face {
+    font-family: 'Playfair Display';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/playfair-display-latin-700-normal.woff2') format('woff2');
+}
+
+/*
+  Palet: maroon (merah tua) sebagai warna utama, emas Aceh sebagai aksen,
+  krem sebagai latar. Ornamen: motif Pinto Aceh (ukiran khas) dan garis emas.
+*/
+@theme {
+    --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --font-display: 'Playfair Display', Georgia, serif;
+
+    --color-maroon-50: #fff6f7;
+    --color-maroon-100: #fcebed;
+    --color-maroon-200: #f6d3d9;
+    --color-maroon-300: #e9aeb9;
+    --color-maroon-400: #d98293;
+    --color-maroon-500: #c96a7e;
+    --color-maroon-600: #b9576d;
+    --color-maroon-700: #7A263A;
+    --color-maroon-800: #5C1B2B;
+    --color-maroon-900: #713044;
+    --color-maroon-950: #552232;
+
+    --color-gold-50: #fdf9ec;
+    --color-gold-100: #faf0c8;
+    --color-gold-200: #f5e08c;
+    --color-gold-300: #eecb4f;
+    --color-gold-400: #e4b227;
+    --color-gold-500: #c9951a;
+    --color-gold-600: #a87314;
+    --color-gold-700: #865414;
+    --color-gold-800: #704417;
+    --color-gold-900: #5f3918;
+
+    --color-krem-50: #fffcf7;
+    --color-krem-100: #fdf6ec;
+    --color-krem-200: #f8ecdb;
+    --color-krem-300: #f0dcc0;
+    --color-krem-400: #e3c39b;
+
+    --shadow-lembut: 0 18px 40px -24px rgba(95, 21, 36, 0.45);
+}
+
+@layer base {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-krem-50 text-maroon-950 font-sans antialiased;
+    }
+
+    h1, h2, h3 {
+        @apply font-display;
+    }
+
+    ::selection {
+        @apply bg-maroon-700 text-krem-50;
+    }
+}
+
+@layer components {
+    /* Ornamen Pinto Aceh: ukiran berbentuk sulur/rencong. */
+    .ornamen-pinto {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23c9951a' stroke-width='1.2' stroke-linecap='round' opacity='0.55'%3E%3Cpath d='M60 10c14 10 22 22 22 36 0 16-12 24-22 24s-22-8-22-24c0-14 8-26 22-36z'/%3E%3Cpath d='M60 70c0 14-6 24-18 30M60 70c0 14 6 24 18 30'/%3E%3Cpath d='M42 84c6-2 10-6 12-12M78 84c-6-2-10-6-12-12'/%3E%3Cpath d='M22 22c10 2 18 8 22 18M98 22c-10 2-18 8-22 18'/%3E%3C/g%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-size: contain;
+    }
+
+    /* Pembatas emas melengkung (motif garis ukiran) */
+    .pembatas-emas {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='28' viewBox='0 0 600 28'%3E%3Cg fill='none' stroke='%23c9951a' stroke-width='1.5'%3E%3Cpath d='M0 14h250'/%3E%3Cpath d='M350 14h250'/%3E%3Cpath d='M300 4l10 10-10 10-10-10z'/%3E%3Cpath d='M272 14c6-8 14-8 18 0-4 8-12 8-18 0z'/%3E%3Cpath d='M328 14c-6-8-14-8-18 0 4 8 12 8 18 0z'/%3E%3C/g%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: center;
+        height: 28px;
+    }
+
+    .bingkai-emas {
+        @apply border border-gold-300/70 outline outline-1 outline-offset-4 outline-gold-400/25;
+    }
+
+    .tombol-utama {
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-maroon-800 px-6 py-3 text-sm font-medium text-krem-50
+               shadow-lembut transition hover:bg-maroon-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2;
+    }
+
+    .tombol-emas {
+        @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-400 px-6 py-3 text-sm font-semibold text-maroon-950
+               transition hover:bg-gold-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-maroon-800 focus-visible:ring-offset-2;
+    }
+
+    .tombol-garis {
+        @apply inline-flex items-center justify-center gap-2 rounded-full border border-maroon-800/25 px-6 py-3 text-sm font-medium text-maroon-800
+               transition hover:border-maroon-800/60 hover:bg-maroon-50;
+    }
+
+    .kartu {
+        @apply rounded-2xl border border-krem-300/80 bg-white shadow-lembut;
+    }
+
+    .label-form {
+        @apply mb-1 block text-sm font-medium text-maroon-900;
+    }
+
+    .input-form {
+        @apply w-full rounded-xl border border-krem-300 bg-krem-50 px-4 py-2.5 text-sm text-maroon-950
+               placeholder:text-maroon-950/35 focus:border-maroon-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-maroon-200;
+    }
+
+    .badge {
+        @apply inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium ring-1 ring-inset;
+    }
+
+    .tautan-nav {
+        @apply relative text-sm font-medium text-maroon-900/80 transition hover:text-maroon-800;
+    }
+
+    /* Slide hero beranda: silang pudar bergantian */
+    .hero-slide {
+        opacity: 0;
+        transition: opacity 1.2s ease-in-out;
+        will-change: opacity;
+    }
+
+    .hero-slide.is-aktif {
+        opacity: 1;
+    }
+
+    .hero-slide img {
+        transform: scale(1.04);
+        transition: transform 9s ease-out;
+    }
+
+    .hero-slide.is-aktif img {
+        transform: scale(1);
+    }
+
+    /* Motif ukiran Aceh sebagai tepi kontainer */
+    .tepi-ukiran {
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='16' viewBox='0 0 80 16'%3E%3Cg fill='none' stroke='%23c9951a' stroke-width='1' opacity='0.5'%3E%3Cpath d='M0 8c5-6 10-6 15 0s10 6 15 0 10-6 15 0 10 6 15 0 10-6 15 0'/%3E%3Ccircle cx='7.5' cy='8' r='1.4'/%3E%3Ccircle cx='37.5' cy='8' r='1.4'/%3E%3Ccircle cx='67.5' cy='8' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
+        background-repeat: repeat-x;
+        height: 16px;
+    }
+}
+
+/* Motif ornamen besar untuk hero */
+.bg-ornamen {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='480' height='480' viewBox='0 0 480 480'%3E%3Cg fill='none' stroke='%23e4b227' stroke-width='1' opacity='0.18'%3E%3Ccircle cx='240' cy='240' r='200'/%3E%3Cpath d='M240 40c60 40 96 96 96 160s-40 120-96 120-96-56-96-120 36-120 96-160z'/%3E%3Cpath d='M240 320c0 60-24 96-72 120M240 320c0 60 24 96 72 120'/%3E%3Cpath d='M96 96c40 8 72 32 88 72M384 96c-40 8-72 32-88 72'/%3E%3Cpath d='M40 240c40-20 80-20 120 0M440 240c-40-20-80-20-120 0'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 720px;
+}
+
